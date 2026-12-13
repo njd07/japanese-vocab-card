@@ -12,6 +12,15 @@ Item {
     property bool interactiveButtons: true
     property bool dragging: false
     readonly property bool showMeaning: card.controller.meaningRevealed || (card.isPinnedOverlay && card.controller.clickThrough)
+    readonly property var examplesList: (card.controller.currentWord && card.controller.currentWord.examples) ? card.controller.currentWord.examples : []
+    readonly property bool hasExamples: examplesList.length > 0
+
+    function scrollExamples(deltaY) {
+        if (!card.controller.examplesOpen) return
+        const nextY = examplesView.contentY - deltaY * 0.4
+        const maxY = Math.max(0, examplesView.contentHeight - examplesView.height)
+        examplesView.contentY = Math.max(0, Math.min(maxY, nextY))
+    }
 
     FrostedGlass {
         id: glassBg
@@ -22,17 +31,80 @@ Item {
         disableWallpaperBlur: card.isPinnedOverlay
     }
 
-    // Subtle visual ring while holding & dragging the pinned card
+    // Subtle visual ring + hint while holding & dragging the pinned card
     Rectangle {
         anchors.fill: parent
         radius: 28
-        color: "transparent"
+        color: Qt.rgba(1, 1, 1, 0.08)
         border.width: card.dragging ? 2 : 0
-        border.color: Qt.rgba(1, 1, 1, 0.55)
+        border.color: Qt.rgba(1, 1, 1, 0.65)
         visible: card.dragging
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 8
+            implicitWidth: dragHint.implicitWidth + 16
+            implicitHeight: 20
+            radius: 10
+            color: Qt.rgba(0, 0, 0, 0.55)
+            Text {
+                id: dragHint
+                anchors.centerIn: parent
+                text: i18n("Release to place")
+                color: "#FFFFFF"
+                font.pixelSize: 11
+            }
+        }
     }
 
-    // Small Pin toggle button in the top-right corner
+    // Desktop hover-to-pause tracker
+    HoverHandler {
+        enabled: !card.isPinnedOverlay
+        onHoveredChanged: card.controller.hoverPaused = hovered
+    }
+
+    // Top-left Pause / Resume button
+    Rectangle {
+        id: pauseBtn
+        z: 12
+        visible: card.interactiveButtons && !card.controller.examplesOpen
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.topMargin: 10
+        anchors.leftMargin: 12
+        width: 26
+        height: 26
+        radius: 13
+        color: card.controller.userPaused
+               ? Qt.rgba(1, 1, 1, pauseMouse.containsMouse ? 0.34 : 0.22)
+               : Qt.rgba(1, 1, 1, pauseMouse.containsMouse ? 0.22 : 0.06)
+        border.width: 1
+        border.color: Qt.rgba(1, 1, 1, card.controller.userPaused ? 0.45 : (pauseMouse.containsMouse ? 0.35 : 0.14))
+
+        Behavior on color { ColorAnimation { duration: 140 } }
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: 13
+            height: 13
+            source: card.controller.userPaused ? "media-playback-start" : "media-playback-pause"
+            isMask: true
+            color: Qt.rgba(1, 1, 1, card.controller.userPaused ? 0.96 : (pauseMouse.containsMouse ? 0.90 : 0.60))
+        }
+
+        MouseArea {
+            id: pauseMouse
+            anchors.fill: parent
+            enabled: !card.isPinnedOverlay && card.interactiveButtons && !card.controller.examplesOpen
+            hoverEnabled: true
+            preventStealing: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: card.controller.togglePause()
+        }
+    }
+
+    // Top-right Pin toggle (or Close button when examples are open)
     Rectangle {
         id: pinBtn
         z: 12
@@ -44,11 +116,11 @@ Item {
         width: 26
         height: 26
         radius: 13
-        color: card.controller.isPinned
+        color: (card.controller.isPinned && !card.controller.examplesOpen)
                ? Qt.rgba(1, 1, 1, pinMouse.containsMouse ? 0.34 : 0.22)
                : Qt.rgba(1, 1, 1, pinMouse.containsMouse ? 0.22 : 0.06)
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, card.controller.isPinned ? 0.45 : (pinMouse.containsMouse ? 0.35 : 0.14))
+        border.color: Qt.rgba(1, 1, 1, (card.controller.isPinned && !card.controller.examplesOpen) ? 0.45 : (pinMouse.containsMouse ? 0.35 : 0.14))
 
         Behavior on color { ColorAnimation { duration: 140 } }
 
@@ -56,9 +128,9 @@ Item {
             anchors.centerIn: parent
             width: 14
             height: 14
-            source: "window-pin"
+            source: card.controller.examplesOpen ? "window-close" : "window-pin"
             isMask: true
-            color: Qt.rgba(1, 1, 1, card.controller.isPinned ? 0.96 : (pinMouse.containsMouse ? 0.90 : 0.60))
+            color: Qt.rgba(1, 1, 1, (card.controller.isPinned || card.controller.examplesOpen) ? 0.96 : (pinMouse.containsMouse ? 0.90 : 0.60))
         }
 
         MouseArea {
@@ -68,23 +140,36 @@ Item {
             hoverEnabled: true
             preventStealing: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: card.controller.togglePin()
+            onClicked: {
+                if (card.controller.examplesOpen) {
+                    card.controller.examplesOpen = false
+                } else {
+                    card.controller.togglePin()
+                }
+            }
         }
     }
 
-    // Tap card body in quiz mode (desktop widget only; pinned overlay handles clicks in clickWindow)
+    // Desktop tap handler: reveal meaning (quiz mode) or open examples
     MouseArea {
         anchors.fill: parent
         z: 1
-        enabled: !card.isPinnedOverlay && card.controller.quizMode
+        enabled: !card.isPinnedOverlay && !card.controller.examplesOpen
         acceptedButtons: Qt.LeftButton
-        cursorShape: card.controller.quizMode ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: card.controller.meaningRevealed = !card.controller.meaningRevealed
+        cursorShape: (card.controller.quizMode || card.hasExamples) ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: {
+            if (card.controller.quizMode && !card.controller.meaningRevealed) {
+                card.controller.meaningRevealed = true
+            } else if (card.hasExamples) {
+                card.controller.examplesOpen = true
+            }
+        }
     }
 
-    // Main content row: Prev button | Word column | Next button
+    // ── Normal Flashcard View ───────────────────────────────────────────────
     RowLayout {
         z: 2
+        visible: !card.controller.examplesOpen
         anchors.fill: parent
         anchors.leftMargin: 10
         anchors.rightMargin: 10
@@ -134,7 +219,7 @@ Item {
             id: wordColumn
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 4
+            spacing: 3
             opacity: card.controller.textOpacity
 
             Item { Layout.fillHeight: true }
@@ -181,6 +266,27 @@ Item {
                 elide: Text.ElideRight
             }
 
+            // Subtle examples hint pill when examples exist
+            Rectangle {
+                visible: card.hasExamples && card.interactiveButtons
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 4
+                implicitWidth: exHintLabel.implicitWidth + 16
+                implicitHeight: 20
+                radius: 10
+                color: Qt.rgba(1, 1, 1, 0.12)
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, 0.20)
+
+                Text {
+                    id: exHintLabel
+                    anchors.centerIn: parent
+                    text: i18n("Examples (%1) ▾", card.examplesList.length)
+                    color: Qt.rgba(1, 1, 1, 0.80)
+                    font.pixelSize: 11
+                }
+            }
+
             Item { Layout.fillHeight: true }
         }
 
@@ -222,6 +328,70 @@ Item {
         }
     }
 
+    // ── Examples View (when clicked) ────────────────────────────────────────
+    ColumnLayout {
+        z: 3
+        visible: card.controller.examplesOpen
+        anchors.fill: parent
+        anchors.leftMargin: 16
+        anchors.rightMargin: 16
+        anchors.topMargin: 12
+        anchors.bottomMargin: card.controller.showProgressBar ? 18 : 12
+        spacing: 6
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.rightMargin: 30 // space for top-right close button
+            spacing: 8
+
+            Text {
+                text: card.controller.currentWord.jp
+                color: "#FFFFFF"
+                font.family: "Noto Sans CJK JP"
+                font.pixelSize: 18
+                font.weight: Font.Medium
+            }
+            Text {
+                Layout.fillWidth: true
+                text: "— " + card.controller.currentWord.meaning
+                color: Qt.rgba(1, 1, 1, 0.72)
+                font.pixelSize: 12
+                elide: Text.ElideRight
+            }
+        }
+
+        ListView {
+            id: examplesView
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            spacing: 6
+            model: card.examplesList
+
+            delegate: Rectangle {
+                required property string modelData
+                required property int index
+                width: examplesView.width
+                implicitHeight: exText.implicitHeight + 10
+                radius: 10
+                color: Qt.rgba(1, 1, 1, 0.08)
+
+                Text {
+                    id: exText
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.margins: 8
+                    text: (index + 1) + ". " + modelData
+                    color: Qt.rgba(1, 1, 1, 0.92)
+                    font.family: "Noto Sans CJK JP"
+                    font.pixelSize: 12
+                    wrapMode: Text.WordWrap
+                }
+            }
+        }
+    }
+
     // Tiny progress bar at the bottom of the card
     Rectangle {
         id: progressTrack
@@ -242,7 +412,9 @@ Item {
             anchors.bottom: parent.bottom
             width: Math.max(0, parent.width * card.controller.progressFraction)
             radius: parent.radius
-            color: Qt.rgba(1, 1, 1, 0.72)
+            color: card.controller.isPaused
+                   ? Qt.rgba(1, 0.85, 0.45, 0.75)
+                   : Qt.rgba(1, 1, 1, 0.72)
 
             Behavior on width {
                 NumberAnimation { duration: 220; easing.type: Easing.Linear }

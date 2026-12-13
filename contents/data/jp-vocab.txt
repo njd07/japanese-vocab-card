@@ -1,54 +1,54 @@
 # Starter list: common JLPT N5 vocabulary
-# Format: japanese|romaji|meaning
+# Format: japanese|romaji|meaning|ex1;;ex2;;ex3;;ex4;;ex5
 # Blank lines and lines starting with # are ignored.
 
-おはよう|ohayou|good morning
-こんにちは|konnichiwa|hello, good afternoon
-こんばんは|konbanwa|good evening
-ありがとう|arigatou|thank you
-すみません|sumimasen|excuse me, sorry
-わたし|watashi|I, me
-ともだち|tomodachi|friend
-がくせい|gakusei|student
-せんせい|sensei|teacher
-ひと|hito|person
-きょう|kyou|today
-あした|ashita|tomorrow
-きのう|kinou|yesterday
-いま|ima|now
-まいにち|mainichi|every day
-じかん|jikan|time, hour
-たべます|tabemasu|to eat
-のみます|nomimasu|to drink
-いきます|ikimasu|to go
-きます|kimasu|to come
-かえります|kaerimasu|to return, go home
-みます|mimasu|to see, to watch
-ききます|kikimasu|to listen, to ask
-よみます|yomimasu|to read
-かきます|kakimasu|to write
-かいます|kaimasu|to buy
-します|shimasu|to do
-ねます|nemasu|to sleep
-おきます|okimasu|to wake up
-わかります|wakarimasu|to understand
-ほん|hon|book
-みず|mizu|water
-おちゃ|ocha|tea
-ごはん|gohan|rice, meal
-がっこう|gakkou|school
-えき|eki|station
-でんしゃ|densha|train
-くるま|kuruma|car
-いぬ|inu|dog
-ねこ|neko|cat
-おおきい|ookii|big
-ちいさい|chiisai|small
-あたらしい|atarashii|new
-ふるい|furui|old
-たかい|takai|expensive, tall
-やすい|yasui|cheap
-おいしい|oishii|delicious
-きれい|kirei|pretty, clean
-しずか|shizuka|quiet
-げんき|genki|healthy, energetic
+おはよう|ohayou|good morning|おはよう ございます。 (Good morning, polite.);;せんせい、おはよう ございます。 (Good morning, teacher.);;ともだちに「おはよう」と いいました。 (I said "good morning" to my friend.);;まいあさ かぞくに おはようと いいます。 (Every morning I say good morning to my family.);;きょうも はやく おきて、おはよう。 (Woke up early today too—good morning.)
+こんにちは|konnichiwa|hello, good afternoon|みなさん、こんにちは。 (Hello, everyone.);;こんにちは、おげんきですか。 (Hello, how are you?);;となり の ひとに こんにちはと いいました。 (I said hello to my neighbor.);;ひるに ともだちと あって、こんにちは。 (Met my friend at noon—hello.);;はじめての ひとにも こんにちはと いいます。 (I say hello to people I meet for the first time too.)
+こんばんは|konbanwa|good evening|こんばんは、きょうは さむいですね。 (Good evening, it's cold today, isn't it?);;よるに せんせいに あって、こんばんは。 (Met my teacher at night—good evening.);;こんばんは、いま かえりましたか。 (Good evening, did you just get home?);;こんしゅうも おつかれさま、こんばんは。 (Good work this week, good evening.);;くらくなってから こんばんはと いいます。 (After it gets dark, we say good evening.)
+ありがとう|arigatou|thank you|いつも ありがとう ございます。 (Thank you very much as always.);;プレゼントを ありがとう。 (Thank you for the present.);;てつだって くれて ありがとう。 (Thank you for helping me.);;おいしい ごはんを ありがとう。 (Thank you for the delicious meal.);;ともだちに ありがとうと いいました。 (I said thank you to my friend.)
+すみません|sumimasen|excuse me, sorry|すみません、えきは どこですか。 (Excuse me, where is the station?);;おくれて すみません。 (I'm sorry for being late.);;すみません、もういちど おねがいします。 (Excuse me, one more time please.);;すみません、みずを ください。 (Excuse me, water please.);;まちがえて すみません。 (Sorry for making a mistake.)
+わたし|watashi|I, me|わたしは がくせいです。 (I am a student.);;わたしの なまえは ケンです。 (My name is Ken.);;わたしは にほんごを べんきょうしています。 (I am studying Japanese.);;これは わたしの ほんです。 (This is my book.);;わたしも いきたいです。 (I want to go too.)
+ともだち|tomodachi|friend|ともだちと えいがを みます。 (I watch a movie with my friend.);;きのう ともだちに あいました。 (I met my friend yesterday.);;わたしの ともだちは やさしいです。 (My friend is kind.);;がっこうで ともだちと はなします。 (I talk with friends at school.);;あたらしい ともだちが できました。 (I made a new friend.)
+がくせい|gakusei|student|わたしは だいがくの がくせいです。 (I am a university student.);;あの ひと は がくせいですか。 (Is that person a student?);;がくせいが たくさん います。 (There are many students.);;まいにち がっこうへ いく がくせいです。 (A student who goes to school every day.);;がくせいの とき よく よみました。 (When I was a student, I read often.)
+せんせい|sensei|teacher|たなか せんせいは やさしいです。 (Teacher Tanaka is kind.);;せんせいに しつもんを ききます。 (I ask the teacher a question.);;せんせいの はなしを よく ききます。 (I listen carefully to the teacher's talk.);;きょうは せんせいが やすみです。 (Today the teacher is off.);;せんせいに ほんを かりました。 (I borrowed a book from the teacher.)
+ひと|hito|person|あの ひとは だれですか。 (Who is that person?);;しずかな ひとが すきです。 (I like quiet people.);;えきに ひとが おおいです。 (There are many people at the station.);;しんせつな ひとに あいました。 (I met a kind person.);;この まちは いい ひとが 多いです。 (There are many good people in this town.)
+きょう|kyou|today|きょうは いい てんきですね。 (Today is nice weather, isn't it?);;きょう ともだちと あいます。 (I will meet my friend today.);;きょうは しごとが いそがしいです。 (Today work is busy.);;きょうの ばんごはんは カレーです。 (Today's dinner is curry.);;きょうは うちに います。 (I am at home today.)
+あした|ashita|tomorrow|あした がっこうへ いきます。 (I will go to school tomorrow.);;あしたは やすみです。 (Tomorrow is a day off.);;あした しちじに おきます。 (I will wake up at 7 o'clock tomorrow.);;あした あめが ふるでしょう。 (It will probably rain tomorrow.);;また あした あいましょう。 (Let's meet again tomorrow.)
+きのう|kinou|yesterday|きのう ほんを よみました。 (I read a book yesterday.);;きのうは とても さむかったです。 (Yesterday was very cold.);;きのう ともだちと ごはんを たべました。 (I ate a meal with my friend yesterday.);;きのうは いそがしかったです。 (Yesterday was busy.);;きのう どこへ いきましたか。 (Where did you go yesterday?)
+いま|ima|now|いま なんじですか。 (What time is it now?);;いま うちで べんきょうしています。 (I am studying at home now.);;いま おちゃを のんでいます。 (I am drinking tea now.);;いまは ひまです。 (I am free right now.);;いまから えきへ いきます。 (I am going to the station now.)
+まいにち|mainichi|every day|まいにち にほんごを べんきょうします。 (I study Japanese every day.);;まいにち みずを たくさん のみます。 (I drink a lot of water every day.);;まいにち でんしゃで がっこうへ いきます。 (I go to school by train every day.);;まいにち こうえんを さんぽします。 (I take a walk in the park every day.);;まいにち たのしいです。 (Every day is fun.)
+じかん|jikan|time, hour|じかんが ありません。 (I don't have time.);;さんじかん ねました。 (I slept for three hours.);;いま じかんが ありますか。 (Do you have time now?);;电しゃの じかんを しらべます。 (I'll check the train time.);;じかんが はやく すぎます。 (Time passes quickly.)
+たべます|tabemasu|to eat|あさごはんに パンを たべます。 (I eat bread for breakfast.);;まいにち やさいを たべます。 (I eat vegetables every day.);;レストランで さかなを たべました。 (I ate fish at a restaurant.);;いっしょに ひるごはんを たべませんか。 (Won't you eat lunch together?);;フルーツを よく たべます。 (I eat fruit often.)
+のみます|nomimasu|to drink|あさ コーヒーを のみます。 (I drink coffee in the morning.);;まいにち みずを のみます。 (I drink water every day.);;よる おちゃを のみました。 (I drank tea at night.);;つめたい ジュースを のみたいです。 (I want to drink cold juice.);;ぎゅうにゅうを のんで ください。 (Please drink milk.)
+いきます|ikimasu|to go|あした とうきょうへ いきます。 (I will go to Tokyo tomorrow.);;まいにち がっこうへ いきます。 (I go to school every day.);;しゅうまつに こうえんへ いきます。 (I go to the park on weekends.);;でんしゃで えきへ いきました。 (I went to the station by train.);;これから スーパーへ いきます。 (I am going to the supermarket now.)
+きます|kimasu|to come|あした ともだちが うちに きます。 (My friend is coming to my house tomorrow.);;せんせいが きょうしつに きました。 (The teacher came to the classroom.);;なんじに ここに きますか。 (What time will you come here?);;らいしゅう かぞくが きます。 (My family is coming next week.);;バスが もうすぐ きます。 (The bus is coming soon.)
+かえります|kaerimasu|to return, go home|ごじに うちへ かえります。 (I go home at 5 o'clock.);;きのう おそく かえりました。 (I went home late yesterday.);;らいねん くにへ かえります。 (I will return to my country next year.);;しごとの あとで すぐ かえります。 (I go straight home after work.);;でんしゃで うちへ かえりました。 (I returned home by train.)
+みます|mimasu|to see, to watch|よる テレビを みます。 (I watch TV at night.);;しゅうまつに えいがを みました。 (I watched a movie on the weekend.);;きょうの ニュースを みます。 (I watch today's news.);;こうえんで きれいな はなを みました。 (I saw pretty flowers at the park.);;あした しゃしんを みましょう。 (Let's look at the photos tomorrow.)
+ききます|kikimasu|to listen, to ask|まいにち おんがくを ききます。 (I listen to music every day.);;せんせいに しつもんを ききます。 (I ask the teacher a question.);;ラジオで ニュースを ききました。 (I listened to the news on the radio.);;ともだちの はなしを ききます。 (I listen to my friend's story.);;えきの ひとに みちを ききました。 (I asked the station staff for directions.)
+よみます|yomimasu|to read|まいあさ しんぶんを よみます。 (I read the newspaper every morning.);;としょかんで ほんを よみます。 (I read books at the library.);;ともだちからの てがみを よみました。 (I read the letter from my friend.);;ねむる まえに ざっしを よみます。 (I read a magazine before sleeping.);;日本語の ほんを よみたいです。 (I want to read Japanese books.)
+かきます|kakimasu|to write|ノートに かんじを かきます。 (I write kanji in my notebook.);;かぞくに てがみを かきました。 (I wrote a letter to my family.);;ここに なまえを かいて ください。 (Please write your name here.);;まいにち にっきを かきます。 (I write a diary every day.);;ペンで メモを かきました。 (I wrote a memo with a pen.)
+かいます|kaimasu|to buy|スーパーで やさいを かいます。 (I buy vegetables at the supermarket.);;きのう あたらしい くつを かいました。 (I bought new shoes yesterday.);;えきで きっぷを かいます。 (I buy a ticket at the station.);;ともだちに プレゼントを かいました。 (I bought a present for my friend.);;この みせで よく パンを かいます。 (I often buy bread at this shop.)
+します|shimasu|to do|まいにち うんどうを します。 (I exercise every day.);;しゅうまつに サッカーを します。 (I play soccer on the weekend.);;きょうは うちで べんきょうを します。 (Today I will study at home.);;あとで かいものを します。 (I will do shopping later.);;いっしょに しゃしんを とりましょう、どう しますか。 (What shall we do? Let's take a photo.)
+ねます|nemasu|to sleep|まいばん じゅういちじに ねます。 (I go to bed at 11 o'clock every night.);;きのうは はやく ねました。 (I went to sleep early yesterday.);;つかれたので すぐ ねます。 (I'm tired, so I'll sleep right away.);;きょうは 八じかん ねたいです。 (I want to sleep 8 hours today.);;へやを くらく して ねます。 (I darken the room and sleep.)
+おきます|okimasu|to wake up|まいあさ ろくじに おきます。 (I wake up at 6 o'clock every morning.);;あしたは はやく おきます。 (I will wake up early tomorrow.);;にちようびは おそく おきます。 (I wake up late on Sundays.);;けさ しちじに おきました。 (I woke up at 7 o'clock this morning.);;めざましで おきます。 (I wake up with an alarm.)
+わかります|wakarimasu|to understand|にほんごが すこし わかります。 (I understand a little Japanese.);;この いみが わかりますか。 (Do you understand this meaning?);;はい、よく わかりました。 (Yes, I understood well.);;せんせいの せつめいが わかります。 (I understand the teacher's explanation.);;かんじが まだ わかりません。 (I don't understand kanji yet.)
+ほん|hon|book|この ほんは おもしろいです。 (This book is interesting.);;としょかんで ほんを かりました。 (I borrowed a book from the library.);;つくえの うえに ほんが あります。 (There is a book on the desk.);;まいにち すこし ほんを よみます。 (I read a book a little every day.);;あたらしい ほんを かいました。 (I bought a new book.)
+みず|mizu|water|つめたい みずを ください。 (Cold water, please.);;まいにち みずを たくさん のみます。 (I drink plenty of water every day.);;れいぞうこの なかに みずが あります。 (There is water inside the fridge.);;みずで てを あらいます。 (I wash my hands with water.);;あつい ひには みずが おいしいです。 (On hot days, water tastes great.)
+おちゃ|ocha|tea|あたたかい おちゃを のみます。 (I drink warm tea.);;おちゃは いかがですか。 (Would you like some tea?);;にほんの おちゃが すきです。 (I like Japanese tea.);;ひるごはんの あとで おちゃを のみました。 (I drank tea after lunch.);;スーパーで おちゃを かいました。 (I bought tea at the supermarket.)
+ごはん|gohan|rice, meal|あさごはんを たべましたか。 (Did you eat breakfast?);;おいしい ごはんを つくります。 (I will make a delicious meal.);;しろい ごはんが すきです。 (I like white rice.);;かぞくと いっしょに ごはんを たべます。 (I eat meals together with my family.);;もう ごはんの じかんです。 (It is already mealtime.)
+がっこう|gakkou|school|がっこうは えきから ちかいです。 (The school is close to the station.);;まいにち がっこうへ いきます。 (I go to school every day.);;がっこうで ともだちと べんきょうします。 (I study with friends at school.);;わたしの がっこうは おおきいです。 (My school is big.);;きょうは がっこうが やすみです。 (School is closed today.)
+えき|eki|station|えきの まえに バスていが あります。 (There is a bus stop in front of the station.);;えきまで あるいて いきます。 (I walk to the station.);;えきで ともだちに あいました。 (I met my friend at the station.);;つぎの えきで おります。 (I will get off at the next station.);;この えきは とても にぎやかです。 (This station is very lively.)
+でんしゃ|densha|train|でんしゃで かいしゃへ いきます。 (I go to the office by train.);;あさの でんしゃは こんでいます。 (The morning train is crowded.);;でんしゃに のって きょうとへ いきました。 (I rode the train and went to Kyoto.);;でんしゃが じかんどおりに きました。 (The train arrived on time.);;でんしゃの なかで ほんを よみます。 (I read a book on the train.)
+くるま|kuruma|car|ちちは あたらしい くるまを かいました。 (My father bought a new car.);;くるまで こうえんへ いきます。 (I go to the park by car.);;ここに くるまを とめないで ください。 (Please don't park the car here.);;あの しろい くるまが すきです。 (I like that white car.);;くるまの うんてんが じょうずです。 (They are good at driving a car.)
+いぬ|inu|dog|わたしは いぬが すきです。 (I like dogs.);;こうえんで いぬと さんぽします。 (I take a walk with my dog in the park.);;ちいさい いぬが うちに います。 (There is a small dog at home.);;あの いぬは とても げんきです。 (That dog is very energetic.);;いぬに ごはんを あげます。 (I feed the dog.)
+ねこ|neko|cat|いすの したに ねこが います。 (There is a cat under the chair.);;くろい ねこが みちを あるいています。 (A black cat is walking down the street.);;ねこは ひるに よく ねます。 (Cats sleep a lot during the day.);;わたしの ともだちは ねこを かっています。 (My friend has a cat.);;かわいい ねこの しゃしんを とりました。 (I took a cute photo of a cat.)
+おおきい|ookii|big, large|この へやは おおきいです。 (This room is big.);;おおきい いぬを みました。 (I saw a big dog.);;おおきい こえで はなして ください。 (Please speak in a loud voice.);;えきの まえに おおきい ビルが あります。 (There is a big building in front of the station.);;おおきい かばんが ほしいです。 (I want a big bag.)
+ちいさい|chiisai|small|ちいさい ねこが かわいいです。 (The small cat is cute.);;この くつは すこし ちいさいです。 (These shoes are a little small.);;ちいさい つくえを かいました。 (I bought a small desk.);;ちいさい じで かかないで ください。 (Please don't write in small letters.);;まちに ちいさい こうえんが あります。 (There is a small park in town.)
+あたらしい|atarashii|new|あたらしい スマホを かいました。 (I bought a new smartphone.);;あたらしい ともだちが できました。 (I made a new friend.);;この ほんは あたらしいです。 (This book is new.);;あたらしい じしょが ほしいです。 (I want a new dictionary.);;らいしゅう あたらしい しごとが はじまります。 (A new job starts next week.)
+ふるい|furui|old|これは ふるい ほんです。 (This is an old book.);;ふるい おてらを みに いきました。 (I went to see an old temple.);;この とけいは とても ふるいです。 (This watch is very old.);;ふるい くつを すてました。 (I threw away the old shoes.);;きょうとは ふるい まちです。 (Kyoto is an old city.)
+たかい|takai|expensive, tall|この カメラは たかいです。 (This camera is expensive.);;あの やまは とても たかいです。 (That mountain is very tall.);;せが たかい ひとですね。 (You're a tall person, aren't you?);;デパートの ふくは たかいです。 (Clothes at the department store are expensive.);;たかい ところから まちを みました。 (I looked at the city from a high place.)
+やすい|yasui|cheap|この スーパーは やさいが やすいです。 (Vegetables are cheap at this supermarket.);;やすくて おいしい みせを しっています。 (I know a cheap and delicious shop.);;この ペンは とても やすいです。 (This pen is very cheap.);;やすい きっぷを かいました。 (I bought a cheap ticket.);;セールで やすく なりました。 (It became cheap during the sale.)
+おいしい|oishii|delicious|この ケーキは おいしいです。 (This cake is delicious.);;ははの りょうりは いつも おいしいです。 (My mother's cooking is always delicious.);;おいしい コーヒーを のみました。 (I drank delicious coffee.);;にほんの さかなは おいしいですね。 (Japanese fish is delicious, isn't it?);;おいしい パンやさんを みつけました。 (I found a delicious bakery.)
+きれい|kirei|pretty, clean|へやを きれいに そうじしました。 (I cleaned the room neatly.);;きょうは そらが きれいです。 (The sky is pretty today.);;きれいな はなが さいています。 (Pretty flowers are blooming.);;この こうえんは とても きれいです。 (This park is very clean.);;うみの みずが きれいです。 (The ocean water is clear and pretty.)
+しずか|shizuka|quiet|としょかんは とても しずかです。 (The library is very quiet.);;しずかな まちに すみたいです。 (I want to live in a quiet town.);;よるは へやが しずかに なります。 (At night the room becomes quiet.);;しずかに して ください。 (Please be quiet.);;しずかな こうえんで ほんを よみます。 (I read a book in a quiet park.)
+げんき|genki|healthy, energetic|おげんきですか。はい、げんきです。 (How are you? Yes, I'm well.);;おじいさんは とても げんきです。 (My grandfather is very healthy.);;きょうも げんきに はたらきます。 (Today too I work energetically.);;こどもたちが げんきに あそんでいます。 (The children are playing energetically.);;しっかり ねて げんきに なりました。 (I slept well and got my energy back.)

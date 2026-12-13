@@ -18,6 +18,7 @@ KCM.SimpleKCM {
     property alias cfg_pinnedOpacity: pinnedOpacitySlider.value
     property alias cfg_hideInFullScreen: fullScreenCheck.checked
     property alias cfg_clickThrough: clickThroughCheck.checked
+    property alias cfg_pauseOnHover: pauseOnHoverCheck.checked
     property int cfg_pinnedOffsetX: 0
     property int cfg_pinnedOffsetY: 0
 
@@ -82,6 +83,11 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: quizCheck
             text: i18n("Quiz mode (tap card to reveal meaning)")
+        }
+
+        QQC2.CheckBox {
+            id: pauseOnHoverCheck
+            text: i18n("Pause timer while hovering over the card")
         }
 
         QQC2.CheckBox {

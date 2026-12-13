@@ -5,9 +5,6 @@ import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 
 // Floating always-on-top window pair for the pinned vocab card on Plasma 6 (Wayland/X11).
-// Uses two PlasmaCore.Dialog.Notification windows (like org.eslam.dynamicisland):
-// - drawWindow: transparent for input, renders the frosted card.
-// - clickWindow: captures clicks (Prev/Next/Pin/Quiz) and press-and-hold drag; hidden when clickThrough is enabled.
 QtObject {
     id: overlay
 
@@ -22,7 +19,8 @@ QtObject {
     }
 
     readonly property int cardWidth: Math.max(320, overlay.controller.desktopWidth, Math.round(overlay.controller.jpFontSize * 8.5))
-    readonly property int cardHeight: Math.max(175, overlay.controller.desktopHeight, Math.round(overlay.controller.jpFontSize * 4.5))
+    readonly property int baseCardHeight: Math.max(185, overlay.controller.desktopHeight, Math.round(overlay.controller.jpFontSize * 4.8))
+    readonly property int cardHeight: overlay.controller.examplesOpen ? Math.max(290, baseCardHeight) : baseCardHeight
     readonly property int defaultMarginRight: 28
     readonly property int defaultMarginTop: 52
 
@@ -40,6 +38,11 @@ QtObject {
                 overlay.armed = false
             } else {
                 armTimer.restart()
+            }
+        }
+        function onExamplesOpenChanged() {
+            if (overlay.controller.isPinned && overlay.armed) {
+                overlay.triggerWaylandReshow()
             }
         }
     }
@@ -121,7 +124,7 @@ QtObject {
         triggerWaylandReshow()
     }
 
-    // Wayland workaround: a shown Notification dialog ignores x/y updates until hidden and re-shown.
+    // Wayland workaround: a shown Notification dialog ignores x/y/size updates until hidden and re-shown.
     property bool reshowing: false
     property Timer reshowTimer: Timer {
         interval: 50
@@ -131,6 +134,8 @@ QtObject {
         reshowing = true
         reshowTimer.restart()
     }
+
+    property VocabCard pinnedCardRef: null
 
     property PlasmaCore.Dialog drawWindow: PlasmaCore.Dialog {
         type: PlasmaCore.Dialog.Notification
@@ -144,12 +149,14 @@ QtObject {
         visible: overlay.controller.isPinned && overlay.armed && !overlay.hiddenForFullScreen && !overlay.reshowing
 
         mainItem: VocabCard {
+            id: pinnedCard
             width: overlay.cardWidth
             height: overlay.cardHeight
             controller: overlay.controller
             isPinnedOverlay: true
             interactiveButtons: !overlay.controller.clickThrough
             dragging: overlay.moving
+            Component.onCompleted: overlay.pinnedCardRef = pinnedCard
         }
     }
 
@@ -176,22 +183,31 @@ QtObject {
             property bool dragged: false
             readonly property int holdSlop: 5
 
-            function inPrev(x, y) {
-                return x >= 6 && x <= 46 && y >= (height / 2 - 22) && y <= (height / 2 + 22)
-            }
-            function inNext(x, y) {
-                return x >= (width - 46) && x <= (width - 6) && y >= (height / 2 - 22) && y <= (height / 2 + 22)
+            function inPause(x, y) {
+                return !overlay.controller.examplesOpen && x >= 6 && x <= 42 && y >= 6 && y <= 40
             }
             function inPin(x, y) {
                 return x >= (width - 42) && x <= (width - 6) && y >= 6 && y <= 40
             }
+            function inPrev(x, y) {
+                return !overlay.controller.examplesOpen && x >= 6 && x <= 46 && y >= (height / 2 - 22) && y <= (height / 2 + 22)
+            }
+            function inNext(x, y) {
+                return !overlay.controller.examplesOpen && x >= (width - 46) && x <= (width - 6) && y >= (height / 2 - 22) && y <= (height / 2 + 22)
+            }
             function overButton(x, y) {
-                return inPin(x, y) || inPrev(x, y) || inNext(x, y) || overlay.controller.quizMode
+                return inPause(x, y) || inPin(x, y) || inPrev(x, y) || inNext(x, y)
+                       || overlay.controller.quizMode
+                       || (!overlay.controller.examplesOpen && overlay.controller.currentWord.examples && overlay.controller.currentWord.examples.length > 0)
+            }
+
+            onContainsMouseChanged: {
+                overlay.controller.hoverPaused = containsMouse
             }
 
             Timer {
                 id: holdTimer
-                interval: 500
+                interval: 220
                 onTriggered: {
                     overlayMouse.dragged = true
                     overlay.lift(overlayMouse.mapToGlobal(overlayMouse.pressPt.x, overlayMouse.pressPt.y))
@@ -205,8 +221,61 @@ QtObject {
                 }
                 pressPt = Qt.point(mouse.x, mouse.y)
                 dragged = false
-                if (!inPin(mouse.x, mouse.y) && !inPrev(mouse.x, mouse.y) && !inNext(mouse.x, mouse.y)) {
+                if (!inPause(mouse.x, mouse.y) && !inPin(mouse.x, mouse.y) && !inPrev(mouse.x, mouse.y) && !inNext(mouse.x, mouse.y)) {
                     holdTimer.restart()
+                }
+            }
+
+            onPositionChanged: function(mouse) {
+                if (overlay.moving) {
+                    overlay.dragTo(mapToGlobal(mouse.x, mouse.y))
+                    return
+                }
+                if (holdTimer.running && Math.hypot(mouse.x - pressPt.x, mouse.y - pressPt.y) > holdSlop) {
+                    holdTimer.stop()
+                }
+            }
+
+            onReleased: {
+                holdTimer.stop()
+                if (overlay.moving) {
+                    overlay.drop()
+                }
+            }
+
+            onClicked: function(mouse) {
+                if (dragged) return
+                if (inPause(mouse.x, mouse.y)) {
+                    overlay.controller.togglePause()
+                } else if (inPin(mouse.x, mouse.y)) {
+                    if (overlay.controller.examplesOpen) {
+                        overlay.controller.examplesOpen = false
+                    } else {
+                        overlay.controller.togglePin()
+                    }
+                } else if (inPrev(mouse.x, mouse.y)) {
+                    overlay.controller.goPrev()
+                } else if (inNext(mouse.x, mouse.y)) {
+                    overlay.controller.goNext()
+                } else if (!overlay.controller.examplesOpen) {
+                    if (overlay.controller.quizMode && !overlay.controller.meaningRevealed) {
+                        overlay.controller.meaningRevealed = true
+                    } else if (overlay.controller.currentWord.examples && overlay.controller.currentWord.examples.length > 0) {
+                        overlay.controller.examplesOpen = true
+                    }
+                }
+            }
+
+            onDoubleClicked: function(mouse) {
+                holdTimer.stop()
+                if (!inPause(mouse.x, mouse.y) && !inPin(mouse.x, mouse.y) && !inPrev(mouse.x, mouse.y) && !inNext(mouse.x, mouse.y)) {
+                    overlay.resetPosition()
+                }
+            }
+
+            onWheel: function(wheel) {
+                if (overlay.controller.examplesOpen && overlay.pinnedCardRef) {
+                    overlay.pinnedCardRef.scrollExamples(wheel.angleDelta.y)
                 }
             }
 
@@ -223,6 +292,30 @@ QtObject {
                     text: i18n("Previous Word")
                     icon: "go-previous"
                     onClicked: overlay.controller.goPrev()
+                }
+                PlasmaExtras.MenuItem {
+                    text: overlay.controller.userPaused ? i18n("Resume Timer") : i18n("Pause Timer")
+                    icon: overlay.controller.userPaused ? "media-playback-start" : "media-playback-pause"
+                    checkable: true
+                    checked: overlay.controller.userPaused
+                    onClicked: overlay.controller.togglePause()
+                }
+                PlasmaExtras.MenuItem {
+                    visible: overlay.controller.currentWord.examples && overlay.controller.currentWord.examples.length > 0
+                    text: overlay.controller.examplesOpen ? i18n("Close Examples") : i18n("Show Examples")
+                    icon: "view-list-text"
+                    onClicked: overlay.controller.examplesOpen = !overlay.controller.examplesOpen
+                }
+                PlasmaExtras.MenuItem { separator: true }
+                PlasmaExtras.MenuItem {
+                    text: i18n("Copy Japanese Word")
+                    icon: "edit-copy"
+                    onClicked: overlay.controller.copyCurrentWord()
+                }
+                PlasmaExtras.MenuItem {
+                    text: i18n("Look up on Jisho.org")
+                    icon: "internet-web-browser"
+                    onClicked: overlay.controller.openJisho()
                 }
                 PlasmaExtras.MenuItem { separator: true }
                 PlasmaExtras.MenuItem {
@@ -247,43 +340,6 @@ QtObject {
                     text: i18n("Configure…")
                     icon: "configure"
                     onClicked: overlay.controller.openConfigure()
-                }
-            }
-
-            onPositionChanged: function(mouse) {
-                if (overlay.moving) {
-                    overlay.dragTo(mapToGlobal(mouse.x, mouse.y))
-                    return
-                }
-                if (holdTimer.running && Math.hypot(mouse.x - pressPt.x, mouse.y - pressPt.y) > holdSlop) {
-                    holdTimer.stop()
-                }
-            }
-
-            onReleased: {
-                holdTimer.stop()
-                if (overlay.moving) {
-                    overlay.drop()
-                }
-            }
-
-            onClicked: function(mouse) {
-                if (dragged) return
-                if (inPin(mouse.x, mouse.y)) {
-                    overlay.controller.togglePin()
-                } else if (inPrev(mouse.x, mouse.y)) {
-                    overlay.controller.goPrev()
-                } else if (inNext(mouse.x, mouse.y)) {
-                    overlay.controller.goNext()
-                } else if (overlay.controller.quizMode) {
-                    overlay.controller.meaningRevealed = !overlay.controller.meaningRevealed
-                }
-            }
-
-            onDoubleClicked: function(mouse) {
-                holdTimer.stop()
-                if (!inPin(mouse.x, mouse.y) && !inPrev(mouse.x, mouse.y) && !inNext(mouse.x, mouse.y)) {
-                    overlay.resetPosition()
                 }
             }
         }
