@@ -1,0 +1,4 @@
+*.plasmoid
+*~
+*.bak
+.DS_Store

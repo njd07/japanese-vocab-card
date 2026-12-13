@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "njd07"
+            }
+        ],
+        "Category": "Education",
+        "Description": "A frosted-glass Japanese vocabulary flashcard widget for common JLPT N5 vocabulary.",
+        "EnabledByDefault": true,
+        "Icon": "accessories-dictionary",
+        "Id": "org.nrishan.jpvocab",
+        "License": "GPL-3.0+",
+        "Name": "Japanese Vocab Card",
+        "Version": "1.0.0",
+        "Website": "https://github.com/njd07/jp-vocab-plasmoid"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

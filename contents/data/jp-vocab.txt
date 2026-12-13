@@ -1,0 +1,54 @@
+# Starter list: common JLPT N5 vocabulary
+# Format: japanese|romaji|meaning
+# Blank lines and lines starting with # are ignored.
+
+おはよう|ohayou|good morning
+こんにちは|konnichiwa|hello, good afternoon
+こんばんは|konbanwa|good evening
+ありがとう|arigatou|thank you
+すみません|sumimasen|excuse me, sorry
+わたし|watashi|I, me
+ともだち|tomodachi|friend
+がくせい|gakusei|student
+せんせい|sensei|teacher
+ひと|hito|person
+きょう|kyou|today
+あした|ashita|tomorrow
+きのう|kinou|yesterday
+いま|ima|now
+まいにち|mainichi|every day
+じかん|jikan|time, hour
+たべます|tabemasu|to eat
+のみます|nomimasu|to drink
+いきます|ikimasu|to go
+きます|kimasu|to come
+かえります|kaerimasu|to return, go home
+みます|mimasu|to see, to watch
+ききます|kikimasu|to listen, to ask
+よみます|yomimasu|to read
+かきます|kakimasu|to write
+かいます|kaimasu|to buy
+します|shimasu|to do
+ねます|nemasu|to sleep
+おきます|okimasu|to wake up
+わかります|wakarimasu|to understand
+ほん|hon|book
+みず|mizu|water
+おちゃ|ocha|tea
+ごはん|gohan|rice, meal
+がっこう|gakkou|school
+えき|eki|station
+でんしゃ|densha|train
+くるま|kuruma|car
+いぬ|inu|dog
+ねこ|neko|cat
+おおきい|ookii|big
+ちいさい|chiisai|small
+あたらしい|atarashii|new
+ふるい|furui|old
+たかい|takai|expensive, tall
+やすい|yasui|cheap
+おいしい|oishii|delicious
+きれい|kirei|pretty, clean
+しずか|shizuka|quiet
+げんき|genki|healthy, energetic

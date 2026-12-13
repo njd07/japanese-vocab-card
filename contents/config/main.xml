@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="intervalSeconds" type="Int">
+      <default>60</default>
+    </entry>
+    <entry name="fontSize" type="Int">
+      <default>34</default>
+    </entry>
+    <entry name="cardOpacity" type="Double">
+      <default>0.78</default>
+    </entry>
+    <entry name="randomOrder" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showProgressBar" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="quizMode" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="liveBlur" type="Bool">
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>
