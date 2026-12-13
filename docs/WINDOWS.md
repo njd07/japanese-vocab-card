@@ -7,7 +7,7 @@ Windows uses the standalone Python floating flashcard app (`platforms/desktop-ap
 ---
 
 ## Option 1: Prebuilt `.exe` (From GitHub Releases)
-1. Download `JapaneseVocabCard-Windows.zip` from [GitHub Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-Windows.zip` from [GitHub Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Extract and double-click `JapaneseVocabCard.exe`.
 3. *(Optional)* To start automatically with Windows:
    - Press `Win + R`, type `shell:startup`, and place a shortcut to `JapaneseVocabCard.exe` inside that folder.
@@ -18,8 +18,8 @@ Windows uses the standalone Python floating flashcard app (`platforms/desktop-ap
 1. Install Python 3 from [python.org](https://www.python.org/downloads/) (Tkinter is included by default on Windows).
 2. Clone or download the repository:
    ```powershell
-   git clone https://github.com/njd07/jp-vocab-plasmoid.git
-   cd jp-vocab-plasmoid
+   git clone https://github.com/njd07/japanese-vocab-card.git
+   cd japanese-vocab-card
    copy contents\data\jp-vocab.txt "%USERPROFILE%\jp-vocab.txt"
    python platforms\desktop-app\jp_vocab_app.py
    ```

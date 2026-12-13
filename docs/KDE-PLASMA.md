@@ -8,7 +8,7 @@
 3. Search for **Japanese Vocab Card** and click **Install**.
 
 ## Option 2: Install from `.plasmoid` Release File
-Download `org.nrishan.jpvocab-*.plasmoid` from the [GitHub Releases](https://github.com/njd07/jp-vocab-plasmoid/releases) page and run:
+Download `org.nrishan.jpvocab-*.plasmoid` from the [GitHub Releases](https://github.com/njd07/japanese-vocab-card/releases) page and run:
 ```bash
 kpackagetool6 -t Plasma/Applet -i org.nrishan.jpvocab-*.plasmoid
 ```
@@ -27,8 +27,8 @@ kpackagetool6 -t Plasma/Applet -u org.nrishan.jpvocab-*.plasmoid
 
 ### Install Steps
 ```bash
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 ./platforms/kde/install.sh
 ```
 

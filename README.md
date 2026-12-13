@@ -83,7 +83,7 @@ A new word appears every few seconds with hiragana/katakana, romaji, the English
 ### 1. KDE Plasma 6 (Released)
 
 **Option A — From GitHub Releases (`.plasmoid`):**
-1. Download `org.nrishan.jpvocab-*.plasmoid` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `org.nrishan.jpvocab-*.plasmoid` from [Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Install it:
    ```bash
    kpackagetool6 -t Plasma/Applet -i org.nrishan.jpvocab-*.plasmoid
@@ -91,8 +91,8 @@ A new word appears every few seconds with hiragana/katakana, romaji, the English
 
 **Option B — From Source (Fedora, Arch, Kubuntu, openSUSE):**
 ```bash
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 ./platforms/kde/install.sh
 ```
 
@@ -108,7 +108,7 @@ Then right-click your desktop → **Enter Edit Mode** → **Add or Manage Widget
    - **Arch**: `sudo pacman -S tk noto-fonts-cjk`
 
 **Option A — From GitHub Releases (`.tar.gz`):**
-1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Extract and run:
    ```bash
    tar -xzf JapaneseVocabCard-Linux-Experimental-*.tar.gz
@@ -118,8 +118,8 @@ Then right-click your desktop → **Enter Edit Mode** → **Add or Manage Widget
 
 **Option B — From Source:**
 ```bash
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 python3 platforms/desktop-app/jp_vocab_app.py
 ```
 *(For a GNOME top-bar ticker instead, run `./install-gnome.sh` or `./platforms/gnome/install-gnome.sh`.)* Full guide: [docs/GNOME-LINUX.md](docs/GNOME-LINUX.md).
@@ -129,13 +129,13 @@ python3 platforms/desktop-app/jp_vocab_app.py
 ### 3. Windows 10 / 11 (Experimental)
 
 **Option A — Prebuilt `.exe` (No Python needed):**
-1. Download `JapaneseVocabCard-Windows-Experimental-*.zip` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-Windows-Experimental-*.zip` from [Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Extract it and double-click **`JapaneseVocabCard.exe`**.
 
 **Option B — From Source:**
 ```powershell
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 pythonw platforms\desktop-app\jp_vocab_app.py
 ```
 Full guide: [docs/WINDOWS.md](docs/WINDOWS.md).
@@ -145,14 +145,14 @@ Full guide: [docs/WINDOWS.md](docs/WINDOWS.md).
 ### 4. macOS (Experimental)
 
 **Option A — Prebuilt `.app`:**
-1. Download `JapaneseVocabCard-macOS-Experimental-*.zip` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-macOS-Experimental-*.zip` from [Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Extract and move **`JapaneseVocabCard.app`** to `/Applications` (right-click → **Open** on first launch).
 
 **Option B — From Source:**
 ```bash
 brew install python-tk
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 python3 platforms/desktop-app/jp_vocab_app.py
 ```
 Full guide: [docs/MACOS.md](docs/MACOS.md).
@@ -186,7 +186,7 @@ If `~/jp-vocab.txt` exists, the widget uses it automatically; otherwise it falls
 
 ## Help Me Test
 
-Only **KDE Plasma 6 on Wayland** is released and tested so far. All other platforms (X11, GNOME/Linux, Windows, macOS) are **experimental**. If you try them, please [open an issue](https://github.com/njd07/jp-vocab-plasmoid/issues) with your OS, desktop environment, and what happened.
+Only **KDE Plasma 6 on Wayland** is released and tested so far. All other platforms (X11, GNOME/Linux, Windows, macOS) are **experimental**. If you try them, please [open an issue](https://github.com/njd07/japanese-vocab-card/issues) with your OS, desktop environment, and what happened.
 
 *(Maintainer publishing notes: [docs/PUBLISHING.md](docs/PUBLISHING.md))*
 

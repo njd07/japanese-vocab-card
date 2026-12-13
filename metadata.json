@@ -14,7 +14,7 @@
         "License": "GPL-3.0+",
         "Name": "Japanese Vocab Card",
         "Version": "1.0.1",
-        "Website": "https://github.com/njd07/jp-vocab-plasmoid"
+        "Website": "https://github.com/njd07/japanese-vocab-card"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

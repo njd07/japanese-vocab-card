@@ -17,7 +17,7 @@ Works on **GNOME, XFCE, Hyprland, Sway, Cinnamon, and MATE** using built-in Pyth
 ### 2. Run It
 
 **Option A — From GitHub Releases (`.tar.gz`):**
-1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Extract and run:
    ```bash
    tar -xzf JapaneseVocabCard-Linux-Experimental-*.tar.gz
@@ -27,8 +27,8 @@ Works on **GNOME, XFCE, Hyprland, Sway, Cinnamon, and MATE** using built-in Pyth
 
 **Option B — From Source:**
 ```bash
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 cp -n contents/data/jp-vocab.txt ~/jp-vocab.txt
 python3 platforms/desktop-app/jp_vocab_app.py
 ```
@@ -45,7 +45,7 @@ Create `~/.config/autostart/jp-vocab.desktop`:
 Type=Application
 Name=Japanese Vocab Card
 Comment=Learn Vocabs for JLPT N5
-Exec=python3 /path/to/jp-vocab-plasmoid/platforms/desktop-app/jp_vocab_app.py
+Exec=python3 /path/to/japanese-vocab-card/platforms/desktop-app/jp_vocab_app.py
 Terminal=false
 ```
 

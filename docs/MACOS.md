@@ -7,7 +7,7 @@ macOS uses the standalone floating flashcard app (`platforms/desktop-app/jp_voca
 ---
 
 ## Option 1: Prebuilt `.app` / `.dmg` (From GitHub Releases)
-1. Download `JapaneseVocabCard-macOS.zip` (or `.dmg`) from [GitHub Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+1. Download `JapaneseVocabCard-macOS.zip` (or `.dmg`) from [GitHub Releases](https://github.com/njd07/japanese-vocab-card/releases).
 2. Move `JapaneseVocabCard.app` into `/Applications`.
 3. On first launch, if macOS Gatekeeper warns about an unsigned free open-source app:
    - Right-click `JapaneseVocabCard.app` → **Open** → **Open**.
@@ -18,8 +18,8 @@ macOS uses the standalone floating flashcard app (`platforms/desktop-app/jp_voca
 macOS ships `Hiragino Sans` by default for crisp Japanese text.
 ```bash
 brew install python-tk
-git clone https://github.com/njd07/jp-vocab-plasmoid.git
-cd jp-vocab-plasmoid
+git clone https://github.com/njd07/japanese-vocab-card.git
+cd japanese-vocab-card
 cp -n contents/data/jp-vocab.txt ~/jp-vocab.txt
 python3 platforms/desktop-app/jp_vocab_app.py
 ```

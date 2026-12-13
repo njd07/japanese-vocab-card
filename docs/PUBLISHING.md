@@ -17,7 +17,7 @@ All channels below are **100% free** for open-source (`GPL-3.0+`) distribution.
    - **Category**: `Plasma 6 Applets`
    - **Summary / Description**: `Learn Vocabs for JLPT N5`
    - **License**: `GPL-3.0+`
-   - **Source / GitHub**: `https://github.com/njd07/jp-vocab-plasmoid`
+   - **Source / GitHub**: `https://github.com/njd07/japanese-vocab-card`
    - **Upload File**: `dist/org.nrishan.jpvocab-1.0.0.plasmoid`
    - **Screenshots**: Upload screenshots of the desktop frosted-glass card, pinned overlay, examples view, and settings page.
 
@@ -35,7 +35,7 @@ Tag a release (`v1.0.0`) on GitHub and attach:
 
 ## 3. Linux Community Channels (Free)
 - **Pling / OpenDesktop** (feeds KDE Store + GNOME-Look): attach the `.plasmoid` or Linux standalone archive.
-- **Arch User Repository (AUR)**: submit a `PKGBUILD` (e.g. `plasma6-applets-jp-vocab-git`) pulling directly from `https://github.com/njd07/jp-vocab-plasmoid`.
+- **Arch User Repository (AUR)**: submit a `PKGBUILD` (e.g. `plasma6-applets-jp-vocab-git`) pulling directly from `https://github.com/njd07/japanese-vocab-card`.
 
 ---
 
