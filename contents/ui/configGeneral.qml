@@ -14,6 +14,12 @@ KCM.SimpleKCM {
     property alias cfg_showProgressBar: progressCheck.checked
     property alias cfg_quizMode: quizCheck.checked
     property alias cfg_liveBlur: liveBlurCheck.checked
+    property alias cfg_isPinned: pinnedCheck.checked
+    property alias cfg_pinnedOpacity: pinnedOpacitySlider.value
+    property alias cfg_hideInFullScreen: fullScreenCheck.checked
+    property alias cfg_clickThrough: clickThroughCheck.checked
+    property int cfg_pinnedOffsetX: 0
+    property int cfg_pinnedOffsetY: 0
 
     Kirigami.FormLayout {
         anchors.fill: parent
@@ -35,7 +41,7 @@ KCM.SimpleKCM {
         }
 
         RowLayout {
-            Kirigami.FormData.label: i18n("Card opacity:")
+            Kirigami.FormData.label: i18n("Desktop card opacity:")
             spacing: Kirigami.Units.smallSpacing
 
             QQC2.Slider {
@@ -82,6 +88,53 @@ KCM.SimpleKCM {
             id: liveBlurCheck
             Kirigami.FormData.label: i18n("Blur:")
             text: i18n("Live blur updates (for animated/video wallpapers)")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Pinned Floating Overlay")
+        }
+
+        QQC2.CheckBox {
+            id: pinnedCheck
+            Kirigami.FormData.label: i18n("Pin mode:")
+            text: i18n("Pin on top of all windows and all desktops")
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Pinned card opacity:")
+            spacing: Kirigami.Units.smallSpacing
+
+            QQC2.Slider {
+                id: pinnedOpacitySlider
+                from: 0.30
+                to: 1.00
+                stepSize: 0.05
+                Layout.preferredWidth: 160
+            }
+            QQC2.Label {
+                text: Math.round(pinnedOpacitySlider.value * 100) + "%"
+                Layout.minimumWidth: 40
+            }
+        }
+
+        QQC2.CheckBox {
+            id: fullScreenCheck
+            Kirigami.FormData.label: i18n("Behavior:")
+            text: i18n("Hide when an app is fullscreen")
+        }
+
+        QQC2.CheckBox {
+            id: clickThroughCheck
+            text: i18n("Click-through (clicks pass through the pinned card)")
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            opacity: 0.72
+            font.pixelSize: Kirigami.Theme.smallFont.pixelSize
+            text: i18n("While click-through is on, Prev/Next/Pin buttons on the card are disabled. To turn it off, right-click the widget on the desktop (or enter Edit Mode) → uncheck Click-Through or open Configure.")
         }
     }
 }

@@ -24,6 +24,47 @@ PlasmoidItem {
     readonly property bool quizMode: Plasmoid.configuration.quizMode === true
     readonly property bool liveBlur: Plasmoid.configuration.liveBlur === true
 
+    readonly property bool isPinned: Plasmoid.configuration.isPinned === true
+    readonly property int pinnedOffsetX: Plasmoid.configuration.pinnedOffsetX || 0
+    readonly property int pinnedOffsetY: Plasmoid.configuration.pinnedOffsetY || 0
+    readonly property real pinnedOpacity: Plasmoid.configuration.pinnedOpacity !== undefined ? Plasmoid.configuration.pinnedOpacity : 0.86
+    readonly property bool hideInFullScreen: Plasmoid.configuration.hideInFullScreen !== undefined ? Plasmoid.configuration.hideInFullScreen : true
+    readonly property bool clickThrough: Plasmoid.configuration.clickThrough === true
+
+    // Right-click widget context menu actions
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Pin on Top (All Desktops)")
+            icon.name: "window-pin"
+            checkable: true
+            checked: root.isPinned
+            onTriggered: root.togglePin()
+        },
+        PlasmaCore.Action {
+            text: i18n("Click-Through (Pinned)")
+            icon.name: "input-mouse"
+            checkable: true
+            checked: root.clickThrough
+            onTriggered: root.toggleClickThrough()
+        }
+    ]
+
+    function togglePin() {
+        Plasmoid.configuration.isPinned = !root.isPinned
+    }
+
+    function toggleClickThrough() {
+        Plasmoid.configuration.clickThrough = !root.clickThrough
+    }
+
+    function openConfigure() {
+        const action = Plasmoid.internalAction("configure")
+        if (action) action.trigger()
+    }
+
+    property int desktopWidth: 320
+    property int desktopHeight: 175
+
     // State
     property var currentWord: ({ jp: "読み込み中…", romaji: "yomikomichuu", meaning: "Loading ~/jp-vocab.txt…" })
     property var pendingWord: null
@@ -111,7 +152,6 @@ PlasmoidItem {
             return
         }
 
-        // Trim any forward history if we navigated back and then picked a new word
         if (historyIndex < history.length - 1) {
             history = history.slice(0, historyIndex + 1)
         }
@@ -144,7 +184,6 @@ PlasmoidItem {
             historyIndex--
             transitionTo(history[historyIndex])
         } else {
-            // If at the beginning of history, fetch another word so Prev is still responsive
             requestNewWord("next")
         }
     }
@@ -178,7 +217,7 @@ PlasmoidItem {
         }
     }
 
-    // Fade out -> swap word -> fade in (on root so transitionTo() can always access it)
+    // Fade out -> swap word -> fade in
     SequentialAnimation {
         id: fadeAnim
         NumberAnimation {
@@ -206,6 +245,12 @@ PlasmoidItem {
         }
     }
 
+    // Floating always-on-top window used when pinned
+    PinnedOverlay {
+        id: pinnedOverlay
+        controller: root
+    }
+
     Component.onCompleted: {
         requestNewWord("init")
     }
@@ -215,182 +260,35 @@ PlasmoidItem {
         implicitWidth: root.implicitWidth
         implicitHeight: root.implicitHeight
 
-        FrostedGlass {
-            id: glassBg
+        onWidthChanged: if (!root.isPinned && width > 100) root.desktopWidth = Math.round(width)
+        onHeightChanged: if (!root.isPinned && height > 80) root.desktopHeight = Math.round(height)
+
+        // Hide the desktop copy while pinned so there are not two cards.
+        // In Edit Mode, show a subtle placeholder so it's easy to find & configure/unpin.
+        Rectangle {
             anchors.fill: parent
             radius: 28
-            cardOpacity: root.cardOpacity
-            liveBlur: root.liveBlur
+            visible: root.isPinned && Plasmoid.containment && Plasmoid.containment.corona && Plasmoid.containment.corona.editMode
+            color: Qt.rgba(0.12, 0.14, 0.18, 0.45)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, 0.25)
+
+            Text {
+                anchors.centerIn: parent
+                width: parent.width - 32
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                color: Qt.rgba(1, 1, 1, 0.85)
+                font.pixelSize: 13
+                text: i18n("JP Vocab is pinned on top.\nRight-click here or click Configure to unpin or disable Click-Through.")
+            }
         }
 
-        // Tap card body in quiz mode to reveal/hide meaning (sits below RowLayout buttons)
-        MouseArea {
+        VocabCard {
             anchors.fill: parent
-            z: 1
-            enabled: root.quizMode
-            acceptedButtons: Qt.LeftButton
-            cursorShape: root.quizMode ? Qt.PointingHandCursor : Qt.ArrowCursor
-            onClicked: root.meaningRevealed = !root.meaningRevealed
-        }
-
-        // Main content row: Prev button | Word column | Next button
-        RowLayout {
-            z: 2
-            anchors.fill: parent
-            anchors.leftMargin: 10
-            anchors.rightMargin: 10
-            anchors.topMargin: 14
-            anchors.bottomMargin: root.showProgressBar ? 18 : 14
-            spacing: 4
-
-            // Previous button
-            Rectangle {
-                id: prevBtn
-                z: 10
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-                radius: 15
-                color: prevMouse.containsMouse
-                       ? Qt.rgba(1, 1, 1, 0.22)
-                       : Qt.rgba(1, 1, 1, 0.06)
-                border.width: 1
-                border.color: Qt.rgba(1, 1, 1, prevMouse.containsMouse ? 0.35 : 0.12)
-
-                Behavior on color { ColorAnimation { duration: 140 } }
-
-                Text {
-                    anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: -1
-                    text: "‹"
-                    color: Qt.rgba(1, 1, 1, prevMouse.containsMouse ? 0.95 : 0.65)
-                    font.pixelSize: 20
-                    font.weight: Font.Medium
-                }
-
-                MouseArea {
-                    id: prevMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    preventStealing: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.goPrev()
-                }
-            }
-
-            // Center vocabulary card text
-            ColumnLayout {
-                id: wordColumn
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: 4
-                opacity: root.textOpacity
-
-                Item { Layout.fillHeight: true }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: root.currentWord.jp
-                    color: "#FFFFFF"
-                    font.family: "Noto Sans CJK JP"
-                    font.pixelSize: root.jpFontSize
-                    font.weight: Font.Medium
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    elide: Text.ElideRight
-                    maximumLineCount: 2
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: root.currentWord.romaji
-                    color: Qt.rgba(1.0, 1.0, 1.0, 0.78)
-                    font.pixelSize: Math.max(12, Math.round(root.jpFontSize * 0.42))
-                    font.letterSpacing: 0.4
-                    horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideRight
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    Layout.topMargin: 2
-                    text: root.meaningRevealed ? root.currentWord.meaning : i18n("Tap to reveal")
-                    color: root.meaningRevealed
-                           ? Qt.rgba(1.0, 1.0, 1.0, 0.92)
-                           : Qt.rgba(1.0, 1.0, 1.0, 0.50)
-                    font.pixelSize: Math.max(12, Math.round(root.jpFontSize * 0.44))
-                    font.italic: !root.meaningRevealed
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.WordWrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                }
-
-                Item { Layout.fillHeight: true }
-            }
-
-            // Next button
-            Rectangle {
-                id: nextBtn
-                z: 10
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-                radius: 15
-                color: nextMouse.containsMouse
-                       ? Qt.rgba(1, 1, 1, 0.22)
-                       : Qt.rgba(1, 1, 1, 0.06)
-                border.width: 1
-                border.color: Qt.rgba(1, 1, 1, nextMouse.containsMouse ? 0.35 : 0.12)
-
-                Behavior on color { ColorAnimation { duration: 140 } }
-
-                Text {
-                    anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: 1
-                    text: "›"
-                    color: Qt.rgba(1, 1, 1, nextMouse.containsMouse ? 0.95 : 0.65)
-                    font.pixelSize: 20
-                    font.weight: Font.Medium
-                }
-
-                MouseArea {
-                    id: nextMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    preventStealing: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.goNext()
-                }
-            }
-        }
-
-        // Tiny progress bar at the bottom of the card
-        Rectangle {
-            id: progressTrack
-            visible: root.showProgressBar
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.leftMargin: 34
-            anchors.rightMargin: 34
-            anchors.bottomMargin: 10
-            height: 2.5
-            radius: 1.25
-            color: Qt.rgba(1, 1, 1, 0.16)
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                width: Math.max(0, parent.width * root.progressFraction)
-                radius: parent.radius
-                color: Qt.rgba(1, 1, 1, 0.72)
-
-                Behavior on width {
-                    NumberAnimation { duration: 220; easing.type: Easing.Linear }
-                }
-            }
+            controller: root
+            isPinnedOverlay: false
+            visible: !root.isPinned
         }
     }
 }

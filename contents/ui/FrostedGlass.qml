@@ -15,8 +15,10 @@ Item {
     property real blurAmount: 0.92
     property int blurMax: 48
     property bool liveBlur: false
+    property bool disableWallpaperBlur: false
 
     readonly property var wallpaperItem: {
+        if (disableWallpaperBlur) return null
         const c = Plasmoid.containment
         if (!c) return null
         const w = c.wallpaperGraphicsObject
