@@ -5,7 +5,9 @@ A frosted-glass desktop flashcard widget for **KDE Plasma 6** designed for learn
 ## Features
 
 - **Real Frosted-Glass Blur**: Captures the desktop wallpaper behind the widget via `ShaderEffectSource` and applies Qt 6's `MultiEffect` blur with 28px rounded corners, a soft white gradient, and a crisp glass border (falls back cleanly to a translucent card in panels or `plasmoidviewer`).
-- **Live Word List (`~/jp-vocab.txt`)**: Re-reads `~/jp-vocab.txt` on every word change so edits take effect immediately without restarting Plasma. Includes a 50-word starter list of common JLPT N5 vocabulary as a default fallback.
+- **Live Word List (`~/jp-vocab.txt`)**: Re-reads `~/jp-vocab.txt` on every word change so edits take effect immediately without restarting Plasma. Includes **1,100+ common JLPT N5 words** with **3–5 example sentences each** as a default fallback.
+- **Example Sentences & Quick Actions**: Click the card (or `Examples ▾`) to view 3–5 example sentences, pause/resume the timer (with automatic pause on hover), copy the Japanese word, or look it up on Jisho.org.
+- **Pin on Top (All Desktops)**: Pin the card into an always-on-top floating overlay across all virtual desktops with press-and-hold drag, fullscreen auto-hide, and click-through mode.
 - **Smooth Transitions & Navigation**: Fade-out/fade-in word transitions, non-repeating random selection, and **Prev (`‹`) / Next (`›`)** buttons with history navigation.
 - **Configurable (Right-click → Configure)**:
   - Word change interval (seconds)
