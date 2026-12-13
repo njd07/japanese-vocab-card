@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Japanese Vocab Card banner" width="100%">
+  <img src="assets/banner.gif" alt="Japanese Vocab Card: Learn Vocabs for JLPT N5 — frosted-glass flashcard widget for KDE Plasma 6" width="760">
 </p>
 
 <h1 align="center">
@@ -23,70 +23,135 @@
   <img src="assets/demo.gif" alt="The card cycling through Japanese words: hiragana, romaji and English meaning" width="640">
 </p>
 
-A new word appears every few seconds, with hiragana/katakana, romaji, the English meaning and example sentences. Keep it on your desktop, or pin it above every window so you keep seeing new words while you code, read or browse.
+A new word appears every few seconds with hiragana/katakana, romaji, the English meaning, and 3–5 example sentences. Keep it on your desktop, or pin it above every window so you keep learning new words while you code, read, or browse.
 
 ## Features
 
-- **Real frosted-glass blur.** The widget blurs the wallpaper behind it (`ShaderEffectSource` + Qt 6 `MultiEffect`) with 28 px rounded corners, a soft gradient and a light border. The blur is cached while nothing changes, to keep idle cost low.
-- **1,127 beginner-level words, focused on JLPT N5**, each with 3–5 example sentences and English translations. The bundled list lives in `contents/data/jp-vocab.txt`.
-- **Your own words, live.** The widget re-reads `~/jp-vocab.txt` every time the word changes, so edits show up without restarting anything.
-- **Card controls.** Previous / next with a 50-word history, non-repeating random or sequential order, a countdown bar, pause (also pauses while you hover), and a **quiz mode** where you tap to reveal the meaning.
-- **Pin on top.** Float the card above all windows on all virtual desktops. Press and hold to drag it, double-click to reset its position, hide it automatically over fullscreen apps, or switch on click-through mode.
-- **Right-click menu.** Copy the word, look it up on Jisho.org, pause, pin, click-through, configure.
-- **Settings page.** Word interval, font size, card opacity, random/sequential order, progress bar, quiz mode, live blur, pinned opacity and fullscreen behaviour.
+- **Real frosted-glass blur.** Blurs the wallpaper behind the widget (`ShaderEffectSource` + Qt 6 `MultiEffect`) with 28 px rounded corners, a soft gradient, and a light border. Cached on the GPU while idle to keep overhead near zero.
+- **1,127 beginner-level words focused on JLPT N5**, each with 3–5 example sentences and English translations (`contents/data/jp-vocab.txt`).
+- **Your own words, live.** Re-reads `~/jp-vocab.txt` every time the word changes, so edits apply immediately without restarting anything.
+- **Card controls.** Previous / next with a 50-word history, non-repeating random or sequential order, countdown bar, pause button (plus automatic pause on hover), and a **quiz mode** where you tap to reveal the meaning.
+- **Pin on top.** Float the card above all windows on all virtual desktops. Press and hold to drag, double-click to reset position, auto-hide over fullscreen apps, or enable click-through mode.
+- **Right-click menu.** Copy the Japanese word, look it up on Jisho.org, pause, pin, click-through, and open settings.
+- **Settings page.** Interval, font size, card opacity, random/sequential order, progress bar, quiz mode, live blur, pinned opacity, and fullscreen behaviour.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center"><img src="assets/screenshot-card.png" alt="The card showing a word, romaji and meaning" width="260"><br><sub>The card</sub></td>
-    <td align="center"><img src="assets/screenshot-examples.png" alt="Example sentences for a word" width="260"><br><sub>Example sentences</sub></td>
-    <td align="center"><img src="assets/screenshot-menu.png" alt="The right-click menu" width="260"><br><sub>Right-click menu</sub></td>
+    <td align="center"><img src="assets/screenshot-card.png" alt="The card showing a word, romaji and meaning, with pause, pin, previous and next buttons" width="280"><br><sub>The card, with pause, pin and navigation</sub></td>
+    <td align="center"><img src="assets/screenshot-examples.png" alt="Example sentences for a word" width="280"><br><sub>Example sentences</sub></td>
+    <td align="center"><img src="assets/screenshot-menu.png" alt="The right-click menu" width="280"><br><sub>Right-click menu</sub></td>
   </tr>
 </table>
 
-<details>
-<summary><b>Watch a 20-second tour</b> (zoom-in, examples, menu, settings, pin)</summary>
+## Video & GIF Previews
+
+<details open>
+<summary><b>Watch the 15-second intro</b></summary>
 <br>
-<img src="assets/tour.gif" alt="A short tour of the widget's features" width="640">
-<br>
-<sub>An MP4 version is in <a href="assets/tour.mp4"><code>assets/tour.mp4</code></a>.</sub>
+<p align="center">
+  <img src="assets/intro.gif" alt="Intro animation of Japanese Vocab Card" width="640"><br>
+  <sub>MP4 version: <a href="assets/intro.mp4"><code>assets/intro.mp4</code></a></sub>
+</p>
 </details>
 
-## Platform support
+<details>
+<summary><b>Watch a 20-second feature tour</b> (zoom-in, examples, menu, settings, pin)</summary>
+<br>
+<p align="center">
+  <img src="assets/tour.gif" alt="A short tour of the widget's features" width="640"><br>
+  <sub>MP4 version: <a href="assets/tour.mp4"><code>assets/tour.mp4</code></a></sub>
+</p>
+</details>
 
-| Platform | Status |
-|---|---|
-| KDE Plasma 6 on Wayland | ✅ Released & Tested |
-| KDE Plasma 6 on X11 | 🧪 Experimental / Untested (pin and overlay behaviour may differ) |
-| KDE Plasma 5 | ❌ Not supported |
-| GNOME, other Linux desktops, Windows, macOS (standalone Python app) | 🧪 Experimental and untested. Reports welcome! |
+## Platform Support
+
+| Platform | Status | Download / Method |
+|---|---|---|
+| **KDE Plasma 6 on Wayland** | ✅ **Released & Tested** | `.plasmoid` or `install.sh` |
+| **KDE Plasma 6 on X11** | 🧪 Experimental (untested) | `.plasmoid` or `install.sh` |
+| **GNOME / Ubuntu / Other Linux** | 🧪 Experimental (untested) | Standalone Python app / GNOME script |
+| **Windows 10 / 11** | 🧪 Experimental (untested) | Release `.zip` (`.exe`) or Python |
+| **macOS** | 🧪 Experimental (untested) | Release `.zip` (`.app`) or Python |
+| **KDE Plasma 5** | ❌ Not supported | — |
+
+---
 
 ## Installation
 
-### KDE Plasma 6
+### 1. KDE Plasma 6 (Released)
 
+**Option A — From GitHub Releases (`.plasmoid`):**
+1. Download `org.nrishan.jpvocab-*.plasmoid` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+2. Install it:
+   ```bash
+   kpackagetool6 -t Plasma/Applet -i org.nrishan.jpvocab-*.plasmoid
+   ```
+
+**Option B — From Source (Fedora, Arch, Kubuntu, openSUSE):**
 ```bash
 git clone https://github.com/njd07/jp-vocab-plasmoid.git
 cd jp-vocab-plasmoid
 ./platforms/kde/install.sh
 ```
 
-Then right-click the desktop, choose **Add Widgets**, search for **Japanese Vocab Card** and drag it onto the desktop. To move or resize it, right-click the desktop and choose **Enter Edit Mode**. More detail: [docs/KDE-PLASMA.md](docs/KDE-PLASMA.md).
+Then right-click your desktop → **Enter Edit Mode** → **Add or Manage Widgets…** → search **Japanese Vocab Card** and drag it onto your desktop. Full guide: [docs/KDE-PLASMA.md](docs/KDE-PLASMA.md).
 
-### Other systems (experimental)
+---
 
-A standalone Python/Tkinter version reads the same word file:
+### 2. GNOME, Ubuntu & Other Linux Desktops (Experimental)
 
+1. Install Tkinter + CJK font if needed:
+   - **Ubuntu / Debian**: `sudo apt install python3-tk fonts-noto-cjk`
+   - **Fedora**: `sudo dnf install python3-tkinter google-noto-sans-cjk-jp-fonts`
+   - **Arch**: `sudo pacman -S tk noto-fonts-cjk`
+2. Run the standalone floating card (or download the Linux archive from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases)):
+   ```bash
+   git clone https://github.com/njd07/jp-vocab-plasmoid.git
+   cd jp-vocab-plasmoid
+   python3 platforms/desktop-app/jp_vocab_app.py
+   ```
+   *(For a GNOME top-bar ticker instead, run `./platforms/gnome/install-gnome.sh`.)* Full guide: [docs/GNOME-LINUX.md](docs/GNOME-LINUX.md).
+
+---
+
+### 3. Windows 10 / 11 (Experimental)
+
+**Option A — Prebuilt `.exe` (No Python needed):**
+1. Download `JapaneseVocabCard-Windows-Experimental-*.zip` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+2. Extract it and double-click **`JapaneseVocabCard.exe`**.
+
+**Option B — From Source:**
+```powershell
+git clone https://github.com/njd07/jp-vocab-plasmoid.git
+cd jp-vocab-plasmoid
+pythonw platforms\desktop-app\jp_vocab_app.py
+```
+Full guide: [docs/WINDOWS.md](docs/WINDOWS.md).
+
+---
+
+### 4. macOS (Experimental)
+
+**Option A — Prebuilt `.app`:**
+1. Download `JapaneseVocabCard-macOS-Experimental-*.zip` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+2. Extract and move **`JapaneseVocabCard.app`** to `/Applications` (right-click → **Open** on first launch).
+
+**Option B — From Source:**
 ```bash
+brew install python-tk
+git clone https://github.com/njd07/jp-vocab-plasmoid.git
+cd jp-vocab-plasmoid
 python3 platforms/desktop-app/jp_vocab_app.py
 ```
+Full guide: [docs/MACOS.md](docs/MACOS.md).
 
-I have only tested the KDE Plasma 6 Wayland widget so far, so the standalone version is **experimental** and may need fixes on your system. Setup notes: [GNOME / Linux](docs/GNOME-LINUX.md) · [Windows](docs/WINDOWS.md) · [macOS](docs/MACOS.md).
+---
 
-## Your own word list (`~/jp-vocab.txt`)
+## Your Own Word List (`~/jp-vocab.txt`)
 
-One entry per line: `japanese|romaji|meaning`, optionally followed by `|` and example sentences separated by `;;`. Blank lines and lines starting with `#` are ignored.
+One entry per line: `japanese|romaji|meaning`, optionally followed by `|` and example sentences separated by `;;`. Blank lines and `#` comments are ignored:
 
 ```text
 # Food & Drink
@@ -94,7 +159,7 @@ One entry per line: `japanese|romaji|meaning`, optionally followed by `|` and ex
 みず|mizu|water|つめたい みずを ください。 (Cold water, please.)
 ```
 
-If `~/jp-vocab.txt` exists, the widget uses it. Otherwise it falls back to the bundled list.
+If `~/jp-vocab.txt` exists, the widget uses it automatically; otherwise it falls back to the bundled 1,127-word list.
 
 ## Controls
 
@@ -109,9 +174,11 @@ If `~/jp-vocab.txt` exists, the widget uses it. Otherwise it falls back to the b
 | Reset pinned position | Double-click the pinned card |
 | Click-through | Right-click → **Click-Through (Pinned)** |
 
-## Help me test
+## Help Me Test
 
-Only **KDE Plasma 6 on Wayland** is released and tested. All other platforms (X11, GNOME, other Linux desktops, Windows, macOS) are currently **experimental**. If you try them, please [open an issue](https://github.com/njd07/jp-vocab-plasmoid/issues) with your OS, desktop and what happened.
+Only **KDE Plasma 6 on Wayland** is released and tested so far. All other platforms (X11, GNOME/Linux, Windows, macOS) are **experimental**. If you try them, please [open an issue](https://github.com/njd07/jp-vocab-plasmoid/issues) with your OS, desktop environment, and what happened.
+
+*(Maintainer publishing notes: [docs/PUBLISHING.md](docs/PUBLISHING.md))*
 
 ## License
 
