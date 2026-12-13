@@ -1,76 +1,52 @@
-# Japanese Vocab Card (Plasma 6 Plasmoid)
+# Japanese Vocab Card — Learn Vocabs for JLPT N5
 
-A frosted-glass desktop flashcard widget for **KDE Plasma 6** designed for learning **common JLPT N5 vocabulary**. It displays one Japanese word at a time (kana, romaji, and English meaning) and rotates automatically so you pick up vocabulary passively while working.
+**Learn Vocabs for JLPT N5** passively while you work. A frosted-glass desktop flashcard widget built for **KDE Plasma 6** (with real wallpaper blur, always-on-top pinning, and example sentences), plus standalone support for **GNOME, other Linux desktops, Windows, and macOS** sharing the same `~/jp-vocab.txt` vocabulary file.
+
+<!-- DEMO GIF & SCREENSHOTS PLACEHOLDER
+![Japanese Vocab Card Demo](assets/demo.gif)
+-->
 
 ## Features
 
-- **Real Frosted-Glass Blur**: Captures the desktop wallpaper behind the widget via `ShaderEffectSource` and applies Qt 6's `MultiEffect` blur with 28px rounded corners, a soft white gradient, and a crisp glass border (falls back cleanly to a translucent card in panels or `plasmoidviewer`).
-- **Live Word List (`~/jp-vocab.txt`)**: Re-reads `~/jp-vocab.txt` on every word change so edits take effect immediately without restarting Plasma. Includes **1,100+ common JLPT N5 words** with **3–5 example sentences each** as a default fallback.
-- **Example Sentences & Quick Actions**: Click the card (or `Examples ▾`) to view 3–5 example sentences, pause/resume the timer (with automatic pause on hover), copy the Japanese word, or look it up on Jisho.org.
-- **Pin on Top (All Desktops)**: Pin the card into an always-on-top floating overlay across all virtual desktops with press-and-hold drag, fullscreen auto-hide, and click-through mode.
-- **Smooth Transitions & Navigation**: Fade-out/fade-in word transitions, non-repeating random selection, and **Prev (`‹`) / Next (`›`)** buttons with history navigation.
-- **Configurable (Right-click → Configure)**:
-  - Word change interval (seconds)
-  - Japanese font size (px)
-  - Card opacity
-  - Random vs. sequential order
-  - Countdown progress bar toggle
-  - **Quiz mode** (tap the card to reveal the English meaning)
-  - Live blur toggle for animated/video wallpapers
+- **Real Frosted-Glass Blur (KDE Plasma 6)**: Captures the desktop wallpaper behind the widget via `ShaderEffectSource` + Qt 6 `MultiEffect` blur with 28px rounded corners, soft white gradient, and light border (cached on GPU when static for zero idle overhead).
+- **1,127 JLPT N5 Words + 3–5 Example Sentences Each**: Bundled starter list in `contents/data/jp-vocab.txt`, plus live reloading from `~/jp-vocab.txt` on every word change without restarting.
+- **Interactive Card Controls**:
+  - Click the card (or `Examples ▾`) to view **3–5 example sentences** for the current word.
+  - **Pause / Resume** button + automatic **pause on hover**.
+  - **Prev (`‹`) / Next (`›`)** navigation with 50-word history and non-repeating random order.
+  - **Copy Japanese Word** and **Look up on Jisho.org** from the right-click menu.
+  - **Quiz Mode** (tap to reveal meaning) and countdown progress bar.
+- **Pin on Top (All Desktops)**: Float the card above all windows across all virtual desktops with press-and-hold drag, double-click position reset, fullscreen auto-hide, and click-through mode.
 
 ## Word List Format (`~/jp-vocab.txt`)
 
-One word per line in `japanese|romaji|meaning` format. Blank lines and `#` comments are ignored:
+One entry per line (`japanese|romaji|meaning` or with optional examples `|ex1;;ex2;;ex3`). Blank lines and `#` comments are ignored:
 
 ```text
 # Food & Drink
-たべます|tabemasu|to eat
-のみます|nomimasu|to drink
-みず|mizu|water
+たべます|tabemasu|to eat|あさごはんに パンを たべます。 (I eat bread for breakfast.);;まいにち やさいを たべます。 (I eat vegetables every day.)
+みず|mizu|water|つめたい みずを ください。 (Cold water, please.)
 ```
 
-## Installation (KDE Plasma 6)
+## Installation Guides by OS
 
-### From source
+- **KDE Plasma 6 (Fedora, Arch, Kubuntu, openSUSE)**: [docs/KDE-PLASMA.md](docs/KDE-PLASMA.md)
+- **GNOME & Other Linux Desktops (XFCE, Hyprland, Sway, Cinnamon, MATE)**: [docs/GNOME-LINUX.md](docs/GNOME-LINUX.md)
+- **Windows 10 / 11**: [docs/WINDOWS.md](docs/WINDOWS.md)
+- **macOS**: [docs/MACOS.md](docs/MACOS.md)
+- **Free Store & Package Publishing Guide (KDE Store, GitHub Releases, Winget, Homebrew, AUR)**: [docs/PUBLISHING.md](docs/PUBLISHING.md)
+
+### Quick Install (KDE Plasma 6)
 ```bash
 git clone https://github.com/njd07/jp-vocab-plasmoid.git
 cd jp-vocab-plasmoid
-kpackagetool6 -t Plasma/Applet -i .
+./platforms/kde/install.sh
 ```
 
-To upgrade an existing install:
+### Quick Run (GNOME / Linux / Windows / macOS Standalone Widget)
 ```bash
-kpackagetool6 -t Plasma/Applet -u .
+python3 platforms/desktop-app/jp_vocab_app.py
 ```
-
-Copy the starter JLPT N5 word list if you don't already have `~/jp-vocab.txt`:
-```bash
-cp contents/data/jp-vocab.txt ~/jp-vocab.txt
-```
-
-Then right-click your desktop → **Enter Edit Mode** → **Add or Manage Widgets…** → search for **Japanese Vocab Card** and drag it onto your desktop.
-
-### Packaging for KDE Store (`.plasmoid`)
-```bash
-zip -r org.nrishan.jpvocab.plasmoid metadata.json contents/
-```
-
----
-
-## Using the Same `~/jp-vocab.txt` on GNOME
-
-GNOME doesn't use Plasma `.plasmoid` widgets, but you can use the exact same `~/jp-vocab.txt` file on GNOME in two easy ways:
-
-1. **Top-bar widget (with [Executor](https://extensions.gnome.org/extension/2932/executor/) or [Argos](https://extensions.gnome.org/extension/1176/argos/))**:
-   Save this script as `~/.local/bin/jp-vocab-gnome.sh` and `chmod +x` it:
-   ```bash
-   #!/usr/bin/env bash
-   grep -v -E '^\s*(#|$)' "$HOME/jp-vocab.txt" | shuf -n 1 | awk -F'|' '{print $1 " (" $2 ") — " $3}'
-   ```
-   Point **Executor** to run `~/.local/bin/jp-vocab-gnome.sh` every `60` seconds.
-
-2. **Desktop notifications (systemd user timer)**:
-   Run the same script with `notify-send` on a 1-minute `systemd --user` timer to show passive vocabulary popups on any Linux desktop.
 
 ## License
 

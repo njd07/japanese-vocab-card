@@ -7,7 +7,7 @@
             }
         ],
         "Category": "Education",
-        "Description": "A frosted-glass Japanese vocabulary flashcard widget for common JLPT N5 vocabulary.",
+        "Description": "Learn Vocabs for JLPT N5",
         "EnabledByDefault": true,
         "Icon": "accessories-dictionary",
         "Id": "org.nrishan.jpvocab",
