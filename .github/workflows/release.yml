@@ -1,0 +1,90 @@
+name: Build & Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux-and-kde:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package KDE Plasmoid & Linux Experimental Archive
+        run: |
+          chmod +x scripts/package-plasmoid.sh scripts/package-all.sh
+          ./scripts/package-all.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-kde-linux
+          path: |
+            dist/*.plasmoid
+            dist/*Linux*.tar.gz
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build Windows Executable (Experimental)
+        shell: pwsh
+        run: |
+          pyinstaller --onefile --windowed --name JapaneseVocabCard `
+            --add-data "contents/data/jp-vocab.txt;." `
+            platforms/desktop-app/jp_vocab_app.py
+          mkdir release-win
+          Copy-Item dist/JapaneseVocabCard.exe release-win/
+          Copy-Item docs/WINDOWS.md release-win/README-WINDOWS.md
+          Copy-Item LICENSE release-win/
+          Compress-Archive -Path release-win/* -DestinationPath JapaneseVocabCard-Windows-Experimental-${{ github.ref_name }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: JapaneseVocabCard-Windows-Experimental-*.zip
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: |
+          brew install python-tk@3.12 || true
+          pip install pyinstaller
+      - name: Build macOS App Bundle (Experimental)
+        run: |
+          pyinstaller --windowed --name JapaneseVocabCard \
+            --add-data "contents/data/jp-vocab.txt:." \
+            platforms/desktop-app/jp_vocab_app.py
+          mkdir -p release-mac
+          cp -R dist/JapaneseVocabCard.app release-mac/
+          cp docs/MACOS.md release-mac/README-MACOS.md
+          cp LICENSE release-mac/
+          (cd release-mac && zip -qr ../JapaneseVocabCard-macOS-Experimental-${{ github.ref_name }}.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: JapaneseVocabCard-macOS-Experimental-*.zip
+
+  publish-release:
+    needs: [build-linux-and-kde, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/*
