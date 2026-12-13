@@ -13,7 +13,7 @@
         "Id": "org.nrishan.jpvocab",
         "License": "GPL-3.0+",
         "Name": "Japanese Vocab Card",
-        "Version": "1.0.1",
+        "Version": "1.0.2",
         "Website": "https://github.com/njd07/japanese-vocab-card"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

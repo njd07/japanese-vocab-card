@@ -34,8 +34,9 @@ python3 platforms/desktop-app/jp_vocab_app.py
 ```
 
 Features included:
-- Always-on-top floating card (drag anywhere to move)
-- **Examples (3–5)** viewer, **Pause / Hover-Pause**, **Prev / Next**, **Quiz Mode**
+- **28px rounded translucent glass card** on GNOME/Linux (via GTK3 + Cairo, pre-installed on Fedora/Ubuntu GNOME)
+- **Settings (`⚙` button or Right-click → Settings…)** to change **word interval (seconds)**, font size, card opacity, random/sequential order, pause on hover, and quiz mode
+- **Examples (3–5)** viewer, **Pause / Hover-Pause**, **Prev / Next**
 - Right-click menu for **Copy Japanese Word** and **Look up on Jisho.org**
 
 ### 3. Auto-start on Login (Optional)
