@@ -106,13 +106,23 @@ Then right-click your desktop → **Enter Edit Mode** → **Add or Manage Widget
    - **Ubuntu / Debian**: `sudo apt install python3-tk fonts-noto-cjk`
    - **Fedora**: `sudo dnf install python3-tkinter google-noto-sans-cjk-jp-fonts`
    - **Arch**: `sudo pacman -S tk noto-fonts-cjk`
-2. Run the standalone floating card (or download the Linux archive from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases)):
+
+**Option A — From GitHub Releases (`.tar.gz`):**
+1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+2. Extract and run:
    ```bash
-   git clone https://github.com/njd07/jp-vocab-plasmoid.git
-   cd jp-vocab-plasmoid
-   python3 platforms/desktop-app/jp_vocab_app.py
+   tar -xzf JapaneseVocabCard-Linux-Experimental-*.tar.gz
+   cd JapaneseVocabCard-Linux
+   ./run-linux.sh
    ```
-   *(For a GNOME top-bar ticker instead, run `./platforms/gnome/install-gnome.sh`.)* Full guide: [docs/GNOME-LINUX.md](docs/GNOME-LINUX.md).
+
+**Option B — From Source:**
+```bash
+git clone https://github.com/njd07/jp-vocab-plasmoid.git
+cd jp-vocab-plasmoid
+python3 platforms/desktop-app/jp_vocab_app.py
+```
+*(For a GNOME top-bar ticker instead, run `./install-gnome.sh` or `./platforms/gnome/install-gnome.sh`.)* Full guide: [docs/GNOME-LINUX.md](docs/GNOME-LINUX.md).
 
 ---
 

@@ -5,7 +5,11 @@ set -euo pipefail
 # Reads from ~/jp-vocab.txt (shared across KDE, GNOME, Windows, and macOS).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+if [ -f "$SCRIPT_DIR/contents/data/jp-vocab.txt" ]; then
+    REPO_ROOT="$SCRIPT_DIR"
+else
+    REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+fi
 BIN_DIR="$HOME/.local/bin"
 
 mkdir -p "$BIN_DIR"

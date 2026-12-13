@@ -15,6 +15,17 @@ Works on **GNOME, XFCE, Hyprland, Sway, Cinnamon, and MATE** using built-in Pyth
 - **Ubuntu / Debian**: `sudo apt install python3-tk fonts-noto-cjk`
 
 ### 2. Run It
+
+**Option A — From GitHub Releases (`.tar.gz`):**
+1. Download `JapaneseVocabCard-Linux-Experimental-*.tar.gz` from [Releases](https://github.com/njd07/jp-vocab-plasmoid/releases).
+2. Extract and run:
+   ```bash
+   tar -xzf JapaneseVocabCard-Linux-Experimental-*.tar.gz
+   cd JapaneseVocabCard-Linux
+   ./run-linux.sh
+   ```
+
+**Option B — From Source:**
 ```bash
 git clone https://github.com/njd07/jp-vocab-plasmoid.git
 cd jp-vocab-plasmoid
